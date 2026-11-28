@@ -1,0 +1,18 @@
+name: test
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyyaml
+      - run: bash -n claude-code-guard/hooks/guard.sh offsite-backup/offsite-backup.sh
+      - run: python3 -B -m unittest discover -s claude-code-guard/tests -v
+      - run: python3 -B -m unittest discover -s offsite-backup/tests -v
+      - run: python3 -B -m unittest discover -s workflow-lint/tests -v
+      - run: python3 workflow-lint/workflow_lint.py --dir .github/workflows --allow-push test.yml

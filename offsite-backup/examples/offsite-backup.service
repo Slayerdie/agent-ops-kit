@@ -1,0 +1,10 @@
+[Unit]
+Description=Encrypted offsite backup (restic)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/offsite-backup.sh
+Nice=10
+IOSchedulingClass=idle

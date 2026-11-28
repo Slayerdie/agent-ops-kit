@@ -1,0 +1,8 @@
+# Extra rules for claude-code-guard. Copy to .claude/guard.rules
+# Format:  <ERE matched against the lower-cased Bash command> ::: <message>
+# Blank lines and lines starting with # are ignored.
+
+# Block any deploy command your project uses
+(^|[;&|[:space:]])terraform[[:space:]]+(apply|destroy) ::: terraform apply/destroy
+(^|[;&|[:space:]])kubectl[[:space:]]+(delete|apply) ::: kubectl changes
+npm[[:space:]]+publish ::: npm publish
